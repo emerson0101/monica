@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Você ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background: linear-gradient(135deg,#ff4d6d,#ff8fab,#ffcad4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    max-width:650px;
+    padding:30px;
+}
+
+input{
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    width:260px;
+    text-align:center;
+    margin:10px;
+    font-size:18px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    margin:8px;
+    font-size:18px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.entrar{
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+}
+
+.dica{
+    background:#ffe5ec;
+    color:#d6336c;
+}
+
+.page{
+    display:none;
+}
+
+#page1{
+    display:block;
+}
+
+#dicaSenha{
+    display:none;
+    margin-top:15px;
+    background:rgba(255,255,255,0.25);
+    padding:15px;
+    border-radius:12px;
+}
+
+#texto{
+    font-size:22px;
+    line-height:1.7;
+    white-space:pre-line;
+}
+
+#textoFinal{
+    font-size:22px;
+    line-height:1.7;
+    white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- 🔐 PÁGINA 1 -->
+<div id="page1" class="page">
+
+    <h1>❤️ Uma Surpresa Para Você ❤️</h1>
+
+    <p>Digite a senha 💌</p>
+
+    <input type="password" id="senha" placeholder="Digite a senha">
+
+    <br>
+
+    <button class="entrar" onclick="verificarSenha()">
+        Entrar ❤️
+    </button>
+
+    <button class="dica" onclick="mostrarDica()">
+        Dica 💭
+    </button>
+
+    <div id="dicaSenha">
+        💡 Dica: como ele te chama?
+    </div>
+</div>
+
+<!-- 💌 PÁGINA 2 -->
+<div id="page2" class="page">
+
+    <h1>💌 Meu Amor por Você 💌</h1>
+
+    <p id="texto"></p>
+
+    <button class="entrar" onclick="irPage3()">
+        Próximo ➝
+    </button>
+
+</div>
+
+<!-- 💖 PÁGINA 3 -->
+<div id="page3" class="page">
+
+    <h1>❤️ Pra Você ❤️</h1>
+
+    <p id="textoFinal"></p>
+
+</div>
+
+</div>
+
+<script>
+
+const senhaCorreta = "minha parceira";
+
+function mostrar(page){
+    document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+    document.getElementById(page).style.display = "block";
+}
+
+function verificarSenha(){
+    const senha = document.getElementById("senha").value.toLowerCase().trim();
+
+    if(senha === senhaCorreta){
+        mostrar("page2");
+        escreverTexto();
+    }else{
+        alert("Senha incorreta 💔");
+    }
+}
+
+function mostrarDica(){
+    document.getElementById("dicaSenha").style.display = "block";
+}
+
+// 💌 TEXTÃO DA PÁGINA 2
+function escreverTexto(){
+
+    const texto = "Desde o momento em que você entrou na minha vida, tudo mudou de uma forma que eu nem sabia que era possível. Você trouxe leveza pros meus dias, sentido pros meus pensamentos e uma paz que eu nunca tinha encontrado antes. Eu gosto da forma como você me entende, como você me escuta, como você fica do meu lado mesmo quando eu não estou no meu melhor. Você não é só alguém importante pra mim… você é o meu ponto de paz, o meu motivo de sorrir sem perceber e a pessoa que eu mais gosto de ter por perto. Eu amo cada detalhe seu, sua forma de falar, seu jeito, sua risada, até seu silêncio. Você virou parte de mim sem eu nem perceber. E se hoje eu pudesse te dizer uma coisa olhando nos seus olhos, seria que eu te escolho todos os dias, sem dúvida, sem medo e sem pensar duas vezes.";
+
+    let i = 0;
+    const el = document.getElementById("texto");
+    el.innerHTML = "";
+
+    function escrever(){
+        if(i < texto.length){
+            el.innerHTML += texto.charAt(i);
+            i++;
+            setTimeout(escrever, 25);
+        }
+    }
+
+    escrever();
+}
+
+// ➝ PÁGINA 3
+function irPage3(){
+    mostrar("page3");
+
+    const textoFinal = "Eu gosto muito de você ❤️\n\nVocê é minha parceira, minha melhor amiga e a pessoa em quem eu mais confio nesse mundo.\n\nObrigado por estar comigo em tudo, por me apoiar, por me ouvir e por simplesmente existir na minha vida.\n\nVocê não é só especial… você é única pra mim.\n\nEu te amo de verdade 💕";
+
+    document.getElementById("textoFinal").innerText = textoFinal;
+}
+
+</script>
+
+</body>
+</html>
